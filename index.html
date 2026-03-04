@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Твое имя на языке роблокс</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div id="generator">
+            <div id="title">
+                <img src="avatar.png" width="200" height="250">
+                <h1>Твое имя на языке роблокс</h1>
+            </div>
+
+            <form id="roblox">
+                <div id="labels">
+                    <label for="card">Номер карты</label>
+                    <label for="expire1">Действительна до</label>
+                    <label for="card_holder">Имя держателя карты</label>
+                    <label for="cvc">CVC2/CVV2</label>
+                    <label for="username">Имя</label>
+                </div>
+
+                <div id="inputs">
+                    <input type="tel" id="card" inputmode="numeric" pattern="[0-9\s]{16}" maxlength="16" placeholder="0000 0000 0000 0000" required />
+                    <div id="expire">
+                        <input type="tel" id="expire1" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="ММ" required />
+                        <label for="expire2">/</label>
+                        <input type="tel" id="expire2" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="ГГ" required />
+                    </div>
+                    <input type="text" id="card_holder" inputmode="latin-name" placeholder="ИМЯ ФАМИЛИЯ ЛАТИНИЦЕЙ"  />
+                    <input type="password" id="cvc" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" placeholder="***" required />
+                    <input type="text" id="username" inputmode="text" placeholder="ТВОЕ ИМЯ"  />
+                    <input type="submit" value="Сгенерировать">
+                </div>
+            </form>
+
+            <div id="generated_name">
+                <h2>Твое имя:<br></h2>
+                <p id="your_name"></p>
+            </div>
+        </div>
+
+        <script src="script.js" async defer></script>
+    </body>
+</html>
