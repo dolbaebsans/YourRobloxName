@@ -16,13 +16,6 @@ function generate_name(name) {
         }
     }
 
-    let paste = {
-        "xxx_": "_xxx",
-        "Xxx": "xxX",
-        "RIP_": "",
-        "afvkljandkvjfakl": "",
-    }
-
     let name_changes = {
         "CAPS": function() {
             name = name.toUpperCase()
@@ -30,6 +23,26 @@ function generate_name(name) {
 
         "remove_vowels": function() {
             name = name.replace(/[aeiouAEIOU]/g, "")
+        },
+
+        "xxx": function() {
+            name = "xxx_" + name + "_xxx"
+        },
+
+        "Xxx": function() {
+            name = "Xxx" + name + "xxX"
+        },
+
+        "RIP_": function() {
+            name = "RIP_" + name
+        },
+
+        "gibberish": function() {
+            name = "afvkljandkvjfakl" + name
+        },
+
+        "r34": function() {
+            name = name + " r34 xxx nsfw"
         }
     }
 
@@ -43,20 +56,9 @@ function generate_name(name) {
     console.log(cool_change)
     cool_change()
 
-    let cool_things = Object.keys(paste);
-    let cool_i = Math.floor(Math.random() * cool_things.length);
-
-    let cool_before = cool_things[cool_i];
-    let cool_after = paste[cool_before];
-
-
-    console.log(cool_before, cool_after)
-
-    let new_cool_name = cool_before + name + cool_after
-
     all_generated_name.style.display = "block"
 
-    name_generated.textContent = new_cool_name
+    name_generated.textContent = name
 }
 
 form.addEventListener("submit", function(event) {
